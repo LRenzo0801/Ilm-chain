@@ -81,7 +81,7 @@ fn run_model(
         if tok == token_eos {
             break;
         }
-        if n_used > input.n_tok_predict + tokenized_input.len() - 1 {
+        if input.n_tok_predict != 0 && input.n_tok_predict != 0 && n_used > input.n_tok_predict + tokenized_input.len() - 1 {
             break;
         }
         if tok == tokenized_stop_prompt[stop_sequence_i] {
@@ -98,9 +98,7 @@ fn run_model(
     }
     embedding_to_output(
         input_ctx,
-        &embd[0..n_used + 1 - stop_sequence_i],
-        //embd.as_slice(),
-        // &embd[tokenized_input.len()..n_used + 1 - stop_sequence_i],
+        &embd[tokenized_input.len()..n_used + 1 - stop_sequence_i],
     )
 }
 
